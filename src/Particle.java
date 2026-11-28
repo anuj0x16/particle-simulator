@@ -1,3 +1,4 @@
+import java.awt.Color;
 import java.util.Map;
 
 public class Particle {
@@ -15,5 +16,25 @@ public class Particle {
     public Particle(ParticleFlavor f) {
         flavor = f;
         lifespan = LIFESPANS.getOrDefault(flavor, -1);
+    }
+
+    public Color color() {
+        if (flavor == ParticleFlavor.EMPTY) {
+            return Color.BLACK;
+        } else if (flavor == ParticleFlavor.SAND) {
+            return Color.YELLOW;
+        } else if (flavor == ParticleFlavor.WATER) {
+            return Color.BLUE;
+        } else if (flavor == ParticleFlavor.FOUNTAIN) {
+            return Color.CYAN;
+        } else if (flavor == ParticleFlavor.PLANT) {
+            return new Color(0, 255, 0);
+        } else if (flavor == ParticleFlavor.FIRE) {
+            return new Color(255, 0, 0);
+        } else if (flavor == ParticleFlavor.FLOWER) {
+            return new Color(255, 141, 161);
+        } else {
+            return Color.GRAY;
+        }
     }
 }
