@@ -1,6 +1,19 @@
 import edu.princeton.cs.algs4.StdDraw;
 
+import java.util.Map;
+
 public class ParticleSimulator {
+    public static final Map<Character, ParticleFlavor> LETTER_TO_PARTICLE = Map.of(
+            's', ParticleFlavor.SAND,
+            'b', ParticleFlavor.BARRIER,
+            'w', ParticleFlavor.WATER,
+            'p', ParticleFlavor.PLANT,
+            'f', ParticleFlavor.FIRE,
+            '.', ParticleFlavor.EMPTY,
+            'n', ParticleFlavor.FOUNTAIN,
+            'z', ParticleFlavor.FLOWER
+    );
+
     public Particle[][] particles;
     public int width;
     public int height;
@@ -39,6 +52,11 @@ public class ParticleSimulator {
                 int x = (int) StdDraw.mouseX();
                 int y = (int) StdDraw.mouseY();
                 particleSimulator.particles[x][y] = new Particle(nextParticleFlavor);
+            }
+
+            if (StdDraw.hasNextKeyTyped()) {
+                char k = StdDraw.nextKeyTyped();
+                nextParticleFlavor = LETTER_TO_PARTICLE.getOrDefault(k, ParticleFlavor.EMPTY);
             }
 
             particleSimulator.drawParticles();
