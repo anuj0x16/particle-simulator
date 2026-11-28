@@ -37,4 +37,12 @@ public class Particle {
             return Color.GRAY;
         }
     }
+
+    void moveInto(Particle other) {
+        other.flavor = flavor;
+        other.lifespan = lifespan;
+
+        flavor = ParticleFlavor.EMPTY;
+        lifespan = -1;
+    }
 }
