@@ -96,4 +96,93 @@ public class TestParticleSimulator {
         assertWithMessage("Off-screen neighbor (Left) should be treated as BARRIER")
                 .that(cornerNeighbors.get(Direction.LEFT).flavor).isEqualTo(ParticleFlavor.BARRIER);
     }
+
+    @Test
+    public void testTick_updatesParticlesBottomUp() {
+        // Arrange: Create a tall, narrow grid (1 wide, 3 high)
+        // Coordinates: (0,0) is bottom, (0,2) is top
+        ParticleSimulator sim = new ParticleSimulator(1, 3);
+
+        // Setup a stack of sand with a gap at the bottom
+        sim.particles[0][0] = new Particle(ParticleFlavor.EMPTY); // Bottom
+        sim.particles[0][1] = new Particle(ParticleFlavor.SAND);  // Middle
+        sim.particles[0][2] = new Particle(ParticleFlavor.SAND);  // Top
+
+        // Act: Run one simulation step
+        sim.tick();
+
+        // Assert: Both particles should have moved down one step
+
+        // 1. The bottom spot (0,0) catches the first falling sand
+        assertThat(sim.particles[0][0].flavor).isEqualTo(ParticleFlavor.SAND);
+
+        // 2. The middle spot (0,1) catches the second falling sand
+        // (If the loop ran top-down, this would be EMPTY because the top sand would have been blocked)
+        assertThat(sim.particles[0][1].flavor).isEqualTo(ParticleFlavor.SAND);
+
+        // 3. The top spot (0,2) should now be empty
+        assertThat(sim.particles[0][2].flavor).isEqualTo(ParticleFlavor.EMPTY);
+    }
+
+    private ParticleSimulator fromBoardString(String board) {
+        String[] lines = board.trim().split("\\n");
+        int height = lines.length;
+        int width = lines[0].trim().length();
+
+        ParticleSimulator sim = new ParticleSimulator(width, height);
+
+        for (int i = 0; i < height; i++) {
+            String line = lines[i].trim();
+            for (int x = 0; x < width; x++) {
+                char c = line.charAt(x);
+                int y = height - 1 - i;
+                ParticleFlavor flavor = ParticleSimulator.LETTER_TO_PARTICLE.get(c);
+                sim.particles[x][y] = new Particle(flavor);
+            }
+        }
+        return sim;
+    }
+
+    @Test
+    public void testTickVisual() {
+        // Arrange: A 3x5 grid with sand (s) suspended over empty space (.)
+        // and a barrier (b) at the bottom.
+        String initialBoard = """
+            s.s
+            s.s
+            ...
+            ...
+            bbb
+            """;
+
+        ParticleSimulator sim = fromBoardString(initialBoard);
+
+        // Act: Run 1 tick
+        sim.tick();
+
+        String expectedAfter1Tick = """
+            ...
+            s.s
+            s.s
+            ...
+            bbb
+            """;
+
+        // Assert: Verify state after 1 tick
+        assertThat(sim.toString().trim()).isEqualTo(expectedAfter1Tick.trim());
+
+        // Act: Run 2nd tick
+        sim.tick();
+
+        String expectedAfter2Ticks = """
+            ...
+            ...
+            s.s
+            s.s
+            bbb
+            """;
+
+        // Assert: Verify state after 2 ticks
+        assertThat(sim.toString().trim()).isEqualTo(expectedAfter2Ticks.trim());
+    }
 }
