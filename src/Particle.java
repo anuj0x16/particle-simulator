@@ -1,3 +1,5 @@
+import edu.princeton.cs.algs4.StdRandom;
+
 import java.awt.Color;
 import java.util.Map;
 
@@ -53,12 +55,26 @@ public class Particle {
         }
     }
 
+    public void flow(Map<Direction, Particle> neighbors) {
+        int chance = StdRandom.uniformInt(3);
+        Particle leftNeighbor = neighbors.get(Direction.LEFT);
+        Particle rightNeighbor = neighbors.get(Direction.RIGHT);
+        if (chance == 1 && leftNeighbor.flavor == ParticleFlavor.EMPTY) {
+            moveInto(leftNeighbor);
+        } else if (chance == 2 && rightNeighbor.flavor == ParticleFlavor.EMPTY) {
+            moveInto(rightNeighbor);
+        }
+    }
+
     public void action(Map<Direction, Particle> neighbors) {
         if (flavor == ParticleFlavor.EMPTY) {
             return;
         }
         if (flavor != ParticleFlavor.BARRIER) {
             fall(neighbors);
+        }
+        if (flavor == ParticleFlavor.WATER) {
+            flow(neighbors);
         }
     }
 }
