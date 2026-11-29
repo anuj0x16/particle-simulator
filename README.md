@@ -2,6 +2,8 @@
 
 Create different types of particles and watch them interact with each other.
 
+![Particle Simulator](./demo.gif)
+
 ### Particles
 
 | Particle | Description | Key |
