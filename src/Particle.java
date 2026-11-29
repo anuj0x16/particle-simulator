@@ -66,6 +66,23 @@ public class Particle {
         }
     }
 
+    public void grow(Map<Direction, Particle> neighbors) {
+        int chance = StdRandom.uniformInt(10);
+        Particle upNeighbor = neighbors.get(Direction.UP);
+        Particle leftNeighbor = neighbors.get(Direction.LEFT);
+        Particle rightNeighbor = neighbors.get(Direction.RIGHT);
+        if (chance == 0 && upNeighbor.flavor == ParticleFlavor.EMPTY) {
+            upNeighbor.flavor = flavor;
+            upNeighbor.lifespan = LIFESPANS.get(flavor);
+        } else if (chance == 1 && leftNeighbor.flavor == ParticleFlavor.EMPTY) {
+            leftNeighbor.flavor = flavor;
+            leftNeighbor.lifespan = LIFESPANS.get(flavor);
+        } else if (chance == 2 && rightNeighbor.flavor == ParticleFlavor.EMPTY) {
+            rightNeighbor.flavor = flavor;
+            rightNeighbor.lifespan = LIFESPANS.get(flavor);
+        }
+    }
+
     public void action(Map<Direction, Particle> neighbors) {
         if (flavor == ParticleFlavor.EMPTY) {
             return;
@@ -75,6 +92,9 @@ public class Particle {
         }
         if (flavor == ParticleFlavor.WATER) {
             flow(neighbors);
+        }
+        if (flavor == ParticleFlavor.PLANT || flavor == ParticleFlavor.FLOWER) {
+            grow(neighbors);
         }
     }
 }
