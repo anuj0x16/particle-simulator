@@ -96,6 +96,27 @@ public class Particle {
         }
     }
 
+    private void setOnFire(Particle p) {
+        int chance = StdRandom.uniformInt(10);
+        if (p.flavor == ParticleFlavor.PLANT || p.flavor == ParticleFlavor.FLOWER) {
+            if (chance >= 0 && chance < 4) {
+                p.flavor = ParticleFlavor.FIRE;
+                p.lifespan = FIRE_LIFESPAN;
+            }
+        }
+    }
+
+    public void burn(Map<Direction, Particle> neighbors) {
+        Particle upNeighbor = neighbors.get(Direction.UP);
+        Particle downNeighbor = neighbors.get(Direction.DOWN);
+        Particle leftNeighbor = neighbors.get(Direction.LEFT);
+        Particle rightNeighbor = neighbors.get(Direction.RIGHT);
+        setOnFire(upNeighbor);
+        setOnFire(downNeighbor);
+        setOnFire(leftNeighbor);
+        setOnFire(rightNeighbor);
+    }
+
     public void decrementLifespan() {
         if (lifespan > 0) {
             lifespan--;
@@ -118,6 +139,9 @@ public class Particle {
         }
         if (flavor == ParticleFlavor.PLANT || flavor == ParticleFlavor.FLOWER) {
             grow(neighbors);
+        }
+        if (flavor == ParticleFlavor.FIRE) {
+            burn(neighbors);
         }
     }
 }
