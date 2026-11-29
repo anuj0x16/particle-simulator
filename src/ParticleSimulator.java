@@ -64,7 +64,7 @@ public class ParticleSimulator {
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
                 Map<Direction, Particle> neighbors = getNeighbors(x, y);
-                particles[x][y].fall(neighbors);
+                particles[x][y].action(neighbors);
             }
         }
     }

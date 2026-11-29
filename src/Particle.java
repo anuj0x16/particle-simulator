@@ -52,4 +52,13 @@ public class Particle {
             moveInto(downNeighbor);
         }
     }
+
+    public void action(Map<Direction, Particle> neighbors) {
+        if (flavor == ParticleFlavor.EMPTY) {
+            return;
+        }
+        if (flavor != ParticleFlavor.BARRIER) {
+            fall(neighbors);
+        }
+    }
 }
