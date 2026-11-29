@@ -1,5 +1,4 @@
 import edu.princeton.cs.algs4.StdDraw;
-import jakarta.servlet.http.Part;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -61,6 +60,37 @@ public class ParticleSimulator {
         return neighbors;
     }
 
+    public void tick() {
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+                Map<Direction, Particle> neighbors = getNeighbors(x, y);
+                particles[x][y].fall(neighbors);
+            }
+        }
+    }
+
+    @Override
+    public String toString() {
+        // 1. Build a reverse map to look up characters by Flavor
+        Map<ParticleFlavor, Character> flavorToChar = new HashMap<>();
+        for (Map.Entry<Character, ParticleFlavor> entry : LETTER_TO_PARTICLE.entrySet()) {
+            flavorToChar.put(entry.getValue(), entry.getKey());
+        }
+
+        StringBuilder sb = new StringBuilder();
+
+        // Have to iterate from the top so that
+        // the top particles are shown first.
+        for (int y = height - 1; y >= 0; y -= 1) {
+            for (int x = 0; x < width; x += 1) {
+                Particle p = particles[x][y];
+                sb.append(flavorToChar.get(p.flavor));
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
+    }
+
     static void main() {
         ParticleSimulator particleSimulator = new ParticleSimulator(150, 150);
         StdDraw.setXscale(0, particleSimulator.width);
@@ -82,6 +112,7 @@ public class ParticleSimulator {
             }
 
             particleSimulator.drawParticles();
+            particleSimulator.tick();
             StdDraw.show();
             StdDraw.pause(5);
         }

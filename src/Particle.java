@@ -45,4 +45,11 @@ public class Particle {
         flavor = ParticleFlavor.EMPTY;
         lifespan = -1;
     }
+
+    public void fall(Map<Direction, Particle> neighbors) {
+        Particle downNeighbor = neighbors.get(Direction.DOWN);
+        if (downNeighbor.flavor == ParticleFlavor.EMPTY) {
+            moveInto(downNeighbor);
+        }
+    }
 }
