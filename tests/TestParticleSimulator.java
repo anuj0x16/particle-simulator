@@ -185,4 +185,27 @@ public class TestParticleSimulator {
         // Assert: Verify state after 2 ticks
         assertThat(sim.toString().trim()).isEqualTo(expectedAfter2Ticks.trim());
     }
+
+    @Test
+    public void testBarrierDoesntFall() {
+        String initialBoard = """
+            s..
+            ...
+            bs.
+            ...
+            """;
+
+        ParticleSimulator sim = fromBoardString(initialBoard);
+
+        sim.tick();
+
+        String expectedBoard = """
+            ...
+            s..
+            b..
+            .s.
+            """;
+
+        assertThat(sim.toString().trim()).isEqualTo(expectedBoard.trim());
+    }
 }
