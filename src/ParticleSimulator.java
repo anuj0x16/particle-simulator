@@ -1,5 +1,7 @@
 import edu.princeton.cs.algs4.StdDraw;
+import jakarta.servlet.http.Part;
 
+import java.util.HashMap;
 import java.util.Map;
 
 public class ParticleSimulator {
@@ -37,6 +39,26 @@ public class ParticleSimulator {
                 StdDraw.filledSquare(x + 0.5, y + 0.5, 0.5);
             }
         }
+    }
+
+    public boolean validIndex(int x, int y) {
+        return (x >= 0 && x < width) && (y >= 0 && y < height);
+    }
+
+    private Particle getParticleOrBarrier(int x, int y) {
+        if (validIndex(x, y)) {
+            return particles[x][y];
+        }
+        return new Particle(ParticleFlavor.BARRIER);
+    }
+
+    public Map<Direction, Particle> getNeighbors(int x, int y) {
+        Map<Direction, Particle> neighbors = new HashMap<>();
+        neighbors.put(Direction.UP, getParticleOrBarrier(x, y + 1));
+        neighbors.put(Direction.DOWN, getParticleOrBarrier(x, y - 1));
+        neighbors.put(Direction.LEFT, getParticleOrBarrier(x - 1, y));
+        neighbors.put(Direction.RIGHT, getParticleOrBarrier(x + 1, y));
+        return neighbors;
     }
 
     static void main() {
